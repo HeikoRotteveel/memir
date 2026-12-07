@@ -1,0 +1,304 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap");
+
+/* ---------- Colors: light ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        #c2410c;
+  --md-primary-fg-color--light: #fb923c;
+  --md-primary-fg-color--dark:  #7c2d12;
+  --md-accent-fg-color:         #c2410c;
+  --md-default-bg-color:        #fbf7f1;
+  --md-default-fg-color:        #2a2420;
+  --md-typeset-a-color:         #c2410c;
+}
+
+/* ---------- Colors: dark ---------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        #fb923c;
+  --md-accent-fg-color:         #fdba74;
+  --md-default-bg-color:        #191c20;
+  --md-typeset-a-color:         #fb923c;
+}
+
+/* ---------- Typography ---------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.md-typeset { font-size: 0.82rem; line-height: 1.75; }
+
+/* Header: flat and quiet instead of a solid color bar */
+.md-header {
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-default-fg-color) 12%, transparent);
+}
+.md-tabs { background: transparent; color: var(--md-default-fg-color); }
+
+/* ---------- Hero (front page) ---------- */
+.hero {
+  padding: 4rem 0 2rem;
+  max-width: 34rem;
+}
+.hero h1 {
+  font-size: 2.8rem;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+.hero p { font-size: 1rem; opacity: 0.85; }
+.hero .md-button { margin-right: 0.5rem; margin-top: 0.75rem; }
+
+/* ---------- Blog tweaks ---------- */
+.md-post--excerpt {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-default-fg-color) 10%, transparent);
+}
+.md-typeset a { text-underline-offset: 3px; }
+
+/* Subtle page fade-in */
+.md-content { animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-content { animation: none; }
+}
+
+/* ---------- Animated map background (home page only) ---------- */
+#boat-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+#boat-bg .boat-map,
+#boat-bg .boat-canvas,
+#boat-bg .boat-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* soft wash so the hero text stays readable */
+#boat-bg .boat-veil {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--md-default-bg-color) 88%, transparent) 0%,
+    color-mix(in srgb, var(--md-default-bg-color) 55%, transparent) 45%,
+    transparent 100%
+  );
+}
+/* keep the required map attribution clickable */
+#boat-bg .maplibregl-ctrl-attrib,
+#boat-bg .maplibregl-ctrl-attrib a {
+  pointer-events: auto;
+}
+
+.boat-home .md-container {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.boat-home .md-main,
+.boat-home .md-content,
+.boat-home .md-tabs {
+  background: transparent;
+}
+.boat-home .md-header {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: blur(6px);
+}
+
+.home {
+  max-width: 48rem;
+  padding: 4rem 0 3rem;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.portrait {
+  width: 9rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.intro-text h1 {
+  margin-bottom: 0.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.personal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .portrait {
+    width: 7rem;
+  }
+}
+.boat-home .md-main__inner,
+.boat-home .md-content__inner {
+  max-width: none;
+}
+
+.boat-home .hero {
+  box-sizing: border-box;
+  width: min(90vw, 68rem);
+  max-width: none;
+  min-height: calc(100svh - 3rem);
+  margin-inline: auto;
+  padding: 2rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.boat-home .intro {
+  width: 100%;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.boat-home .portrait {
+  width: 12rem;
+}
+
+/* Keep the homepage still on wider screens */
+@media (min-width: 601px) {
+  html:has(body.boat-home),
+  body.boat-home {
+    overflow: hidden;
+  }
+}
+
+/* On small screens, allow scrolling rather than clipping content */
+@media (max-width: 600px) {
+  body.boat-home {
+    overflow: auto;
+  }
+
+  .boat-home .hero {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+
+  .boat-home .intro {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .boat-home .portrait {
+    width: 7rem;
+  }
+}
+
+.boat-home .hero {
+  align-items: flex-start;
+  padding-top: 0rem;
+}
+
+.boat-home .intro {
+  box-sizing: border-box;
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 6vw, 5rem);
+}
+
+.md-header__button.md-logo {
+  width: auto;
+  height: auto;
+  padding: 0.25rem 0.5rem;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 8rem;
+  max-height: 2.25rem;
+  object-fit: contain;
+}
+
+.md-typeset {
+  text-align: justify;
+}
+
+/* Side-margin images: replace these paths with your image files */
+body {
+  background-image:
+    url("../images/left-border.jpg"),
+    url("../images/right-border.jpg");
+  background-position: left top, right top;
+  background-size: 12vw 100vh, 12vw 100vh;
+  background-repeat: repeat-y, repeat-y;
+  background-attachment: fixed, fixed;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-image: none;
+  }
+}
+
+/* Widen only pages that contain the gallery */
+.md-grid:has(.gallery) {
+  max-width: initial;
+}
+
+/* Masonry-like columns; images keep their original proportions */
+.gallery {
+  columns: 3 360px;
+  column-gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.gallery figcaption {
+  padding: 0.3rem 0 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--md-default-fg-color--light);
+}
+
+.gallery figure {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 0.6rem;
+  break-inside: avoid;
+}
+
+.gallery a {
+  display: block;
+  line-height: 0;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
